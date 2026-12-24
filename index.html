@@ -1,157 +1,587 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ar"
+ dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#090b0a">
-  <meta name="description" content="REPX — train smart, track progress, get stronger.">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icon-192.png">
-  <title>REPX — Calisthenics Tracker</title>
-  <style>
-    :root{--bg:#090b0a;--panel:#121614;--panel2:#191f1b;--line:#29332d;--text:#f3f7f4;--muted:#9aa79e;--green:#b7ff45;--green2:#8ed52b;--red:#ff6565;--radius:18px}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b2b18 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
-    button,input,select{font:inherit} button{cursor:pointer}
-    .wrap{max-width:980px;margin:auto;padding:20px 16px 100px}
-    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 24px}
-    .brand{font-weight:950;letter-spacing:2px;font-size:27px}.brand span{color:var(--green)}
-    .tag{font-size:11px;color:var(--muted);letter-spacing:1.5px;margin-top:2px}
-    .header-actions{display:flex;gap:8px}.iconbtn,.langbtn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-    .hero{padding:22px;border:1px solid #34452e;background:linear-gradient(135deg,#172118,#101512 70%);border-radius:24px;margin-bottom:18px}
-    .eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1.7px}.hero h1{font-size:clamp(26px,6vw,42px);line-height:1.06;margin:10px 0}.hero p{color:var(--muted);margin:0;max-width:520px}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 22px}
-    .stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
-    .stat small{color:var(--muted);display:block;font-size:11px}.stat strong{display:block;font-size:25px;margin-top:6px}.stat em{font-style:normal;color:var(--green);font-size:11px}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-head h2{font-size:18px;margin:0}.sub{color:var(--muted);font-size:12px}
-    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:14px}.card h3{margin:0 0 6px;font-size:16px}.card p{color:var(--muted);font-size:13px;margin:0 0 14px}
-    .btn{border:0;border-radius:12px;background:var(--green);color:#10150b;font-weight:850;padding:12px 16px}.btn:hover{background:#c9ff76}.btn.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}.btn.full{width:100%}
-    .tabs{position:fixed;bottom:0;left:0;right:0;background:#0d110fef;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}
-    .tabs-inner{display:grid;grid-template-columns:repeat(4,1fr);width:min(620px,100%);gap:6px}.tab{border:0;background:transparent;color:var(--muted);padding:8px 4px;border-radius:12px;font-size:11px}.tab b{display:block;font-size:17px;margin-bottom:3px}.tab.active{color:var(--green);background:#1a2419}
-    .view{display:none}.view.active{display:block}
-    .field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0b100d;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px;outline:none}input:focus,select:focus{border-color:var(--green)}
-    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.workout{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}.workout:last-child{border:0}.workout strong{display:block}.workout small{color:var(--muted)}
-    .pill{font-size:10px;color:var(--green);border:1px solid #465a31;border-radius:30px;padding:5px 8px;white-space:nowrap}
-    .empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:13px}
-    .notice{background:#182219;border:1px solid #354b2d;border-radius:12px;padding:12px;color:#d8edc7;font-size:12px;line-height:1.5}
-    .progressbar{height:8px;background:#29322c;border-radius:20px;overflow:hidden;margin-top:9px}.progressbar span{display:block;height:100%;background:var(--green);width:0}
-    .danger{color:var(--red);background:transparent;border:1px solid #603333;border-radius:10px;padding:8px 10px}
-    footer{text-align:center;color:#68756c;font-size:10px;margin:28px 0 0}
-    [dir=rtl] body{text-align:right}[dir=rtl] .section-head,[dir=rtl] header{direction:rtl}
-    @media(max-width:650px){.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.wrap{padding-top:14px}}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REPX - القوة والضخامة</title>
+    <link rel="manifest" href="manifest.webmanifest">
+    <style>
+        :root {
+            --bg-color: #0f1115;
+            --surface-color: #1a1d24;
+            --text-primary: #f0f3f8;
+            --text-secondary: #949ca8;
+            --accent-color: #ff5722;
+            --accent-glow: rgba(255, 87, 34, 0.25);
+            --border-color: #2a2f3a;
+            --strength-color: #00e676;
+            --hypertrophy-color: #2979ff;
+            --danger-color: #ff3d00;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 70px;
+        }
+
+        /* Language direction support */
+        html[dir="ltr"] {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .title::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--accent-color);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        button.btn {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button.btn-active {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #fff;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        /* Main Content */
+        main {
+            flex: 1;
+            padding: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Home Page - XP & Level */
+        .xp-container {
+            text-align: center;
+            padding: 1rem 0;
+        }
+
+        .level-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-color), #ff8f00);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
+        }
+
+        .xp-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .xp-subtext {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        /* Progress Page - XP vs Average */
+        .progress-box {
+            background: var(--surface-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .progress-bar-bg {
+            background: #2a2f3a;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-bar-fill {
+            background: linear-gradient(90deg, #ff8f00, var(--accent-color));
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        /* Train Page */
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: var(--accent-color);
+        }
+
+        .toggle-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-color);
+            color: var(--text-secondary);
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.strength-active.active {
+            border-color: var(--strength-color);
+            color: var(--strength-color);
+            background: rgba(0, 230, 118, 0.1);
+        }
+
+        .toggle-btn.hyper-active.active {
+            border-color: var(--hypertrophy-color);
+            color: var(--hypertrophy-color);
+            background: rgba(41, 121, 255, 0.1);
+        }
+
+        /* Recovery Page - Muscle Bars */
+        .recovery-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .muscle-item {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .muscle-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .battery-container {
+            width: 100%;
+            height: 16px;
+            background: var(--bg-color);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .battery-fill {
+            height: 100%;
+            background: var(--strength-color);
+            width: 100%;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        .battery-fill.warning {
+            background: #ffb300;
+        }
+
+        .battery-fill.danger {
+            background: var(--danger-color);
+        }
+
+        /* Program Page - Weekly Split */
+        .day-item {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .day-info h3 {
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .day-info p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Navigation Bar Bottom */
+        nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: var(--surface-color);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 6px 12px;
+            border-radius: 8px;
+            transition: all 0.2s;
+        }
+
+        .nav-link.active {
+            color: #fff;
+            background-color: var(--accent-color);
+        }
+
+        /* Hide sections by default */
+        .page {
+            display: none;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        /* Install Banner */
+        .install-banner {
+            background: rgba(255, 87, 34, 0.15);
+            border: 1px solid var(--accent-color);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            text-align: center;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div><div class="brand">REP<span>X</span></div><div class="tag" data-i="tagline">CALISTHENICS PERFORMANCE</div></div>
-    <div class="header-actions"><button class="langbtn" id="langBtn">عربي</button><button class="iconbtn" id="installBtn" hidden>＋ Install</button></div>
-  </header>
+<body dir="rtl">
 
-  <main>
-    <section id="home" class="view active">
-      <div class="hero">
-        <div class="eyebrow" data-i="eyebrow">YOUR TRAINING, YOUR PROGRESS</div>
-        <h1 data-i="heroTitle">Build strength.<br>Own your progress.</h1>
-        <p data-i="heroText">A simple training log for calisthenics, weighted work and muscle growth.</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><small data-i="sessions">SESSIONS</small><strong id="sessionCount">0</strong><em data-i="allTime">ALL TIME</em></div>
-        <div class="stat"><small data-i="volume">TOTAL REPS</small><strong id="repCount">0</strong><em data-i="logged">LOGGED</em></div>
-        <div class="stat"><small data-i="streak">THIS WEEK</small><strong id="weekCount">0</strong><em data-i="sessionsUnit">SESSIONS</em></div>
-      </div>
-      <div class="grid">
-        <div class="card"><h3 data-i="quickStart">Quick start</h3><p data-i="quickText">Log a workout and keep your progress moving.</p><button class="btn full" onclick="showView('log')" data-i="logWorkout">＋ Log workout</button></div>
-        <div class="card"><h3 data-i="yourJourney">Your journey</h3><p data-i="journeyText">Consistency beats perfection. One session at a time.</p><button class="btn secondary full" onclick="showView('history')" data-i="viewHistory">View history</button></div>
-      </div>
-      <div class="section-head"><h2 data-i="recent">Recent activity</h2><span class="sub" data-i="latest">LATEST LOGS</span></div>
-      <div class="card" id="recentList"><div class="empty" data-i="noLogs">No workouts yet. Start with your first session.</div></div>
+<header>
+    <div class="title" id="app-title">REPX</div>
+    <div class="header-actions">
+        <button class="btn" id="lang-btn" onclick="toggleLanguage()">English</button>
+        <button class="btn" id="install-btn" style="display: none;">تثبيت</button>
+    </div>
+</header>
+
+<main>
+    <!-- Install PWA Banner -->
+    <div id="install-banner" class="install-banner" style="display: none;">
+        <span id="install-text">ثبّت REPX على شاشتك الرئيسية</span>
+        <button class="btn-active" onclick="installApp()" id="install-btn-text">تثبيت</button>
+    </div>
+
+    <!-- HOME PAGE -->
+    <section id="page-home" class="page active-page">
+        <div class="section-card xp-container">
+            <div class="level-badge" id="level-title">المستوى 1</div>
+            <div class="xp-text" id="xp-counter">0 XP</div>
+            <div class="xp-subtext" id="xp-desc">استمر في رفع أوزانك لترقية مستواك</div>
+        </div>
+
+        <div class="section-card">
+            <div class="section-title" id="stats-title">إحصائيات القوة</div>
+            <p id="stats-desc">قم بتسجيل تمرينك الأول في صفحة التمرين لبدء جمع النقاط.</p>
+        </div>
     </section>
 
-    <section id="log" class="view">
-      <div class="section-head"><h2 data-i="logTitle">Log a workout</h2><span class="pill">REPX TRACKER</span></div>
-      <div class="card">
-        <form id="workoutForm">
-          <div class="field"><label data-i="exercise">EXERCISE</label><input id="exercise" required maxlength="50" placeholder="e.g. Pull-ups"></div>
-          <div class="row">
-            <div class="field"><label data-i="sets">SETS</label><input id="sets" type="number" min="1" max="30" value="3" required></div>
-            <div class="field"><label data-i="reps">REPS (TOTAL)</label><input id="reps" type="number" min="1" max="1000" value="30" required></div>
-          </div>
-          <div class="row">
-            <div class="field"><label data-i="weight">ADDED WEIGHT (KG)</label><input id="weight" type="number" min="0" max="300" step="0.5" value="0"></div>
-            <div class="field"><label data-i="category">FOCUS</label><select id="category"><option value="Strength">Strength</option><option value="Muscle">Muscle</option><option value="Endurance">Endurance</option><option value="Skills">Skills</option></select></div>
-          </div>
-          <div class="field"><label data-i="date">DATE</label><input id="date" type="date" required></div>
-          <button class="btn full" type="submit" data-i="saveWorkout">Save workout</button>
-        </form>
-      </div>
-      <p class="sub" style="margin:12px 4px" data-i="saveHint">Your entries are saved on this device.</p>
+    <!-- TRAIN PAGE -->
+    <section id="page-train" class="page">
+        <div class="section-card">
+            <div class="section-title" id="train-title">تسجيل التمرين</div>
+            
+            <div class="input-group">
+                <label for="exercise-name" id="label-exercise">اسم التمرين</label>
+                <input type="text" id="exercise-name" placeholder="مثال: القرفصاء Barbell Squat">
+            </div>
+
+            <div class="input-group">
+                <label id="label-type">الهدف أو التركيز</label>
+                <div class="toggle-group">
+                    <div id="btn-strength" class="toggle-btn strength-active active" onclick="setFocus('strength')">قوة (Strength)</div>
+                    <div id="btn-hyper" class="toggle-btn hyper-active" onclick="setFocus('hypertrophy')">ضخامة (Hypertrophy)</div>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="sets-input" id="label-sets">عدد المجموعات (Sets)</label>
+                <input type="number" id="sets-input" value="3" min="1">
+            </div>
+
+            <div class="input-group">
+                <label for="reps-input" id="label-reps">عدد التكرارات (Reps)</label>
+                <input type="number" id="reps-input" value="10" min="1">
+            </div>
+
+            <div class="input-group">
+                <label for="weight-input" id="label-weight">الوزن (kg)</label>
+                <input type="number" id="weight-input" value="50" min="0">
+            </div>
+
+            <div class="input-group">
+                <label for="muscle-select" id="label-muscle">العضلة المستهدفة</label>
+                <select id="muscle-select">
+                    <option value="chest" id="opt-chest">الصدر (Chest)</option>
+                    <option value="back" id="opt-back">الظهر (Back)</option>
+                    <option value="legs" id="opt-legs">الأرجل (Legs)</option>
+                    <option value="shoulders" id="opt-shoulders">الأكتاف (Shoulders)</option>
+                    <option value="arms" id="opt-arms">الذراعين (Arms)</option>
+                </select>
+            </div>
+
+            <button class="btn-active" style="width: 100%; padding: 12px; margin-top: 10px;" id="save-workout-btn" onclick="saveWorkout()">حفظ التمرين واحتساب XP</button>
+        </div>
     </section>
 
-    <section id="history" class="view">
-      <div class="section-head"><h2 data-i="historyTitle">Workout history</h2><span class="sub" id="historyTotal">0 LOGS</span></div>
-      <div class="card" id="historyList"><div class="empty" data-i="noLogs">No workouts yet. Start with your first session.</div></div>
-      <div style="margin-top:12px"><button class="btn secondary full" id="exportBtn" data-i="export">Export my data (JSON)</button></div>
+    <!-- PROGRAM PAGE -->
+    <section id="page-program" class="page">
+        <div class="section-card">
+            <div class="section-title" id="program-title">البرنامج الأسبوعي</div>
+            <p id="program-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">اختر إذا كان اليوم مخصصاً للتدريب أو الراحة:</p>
+            <div id="schedule-list">
+                <!-- Days injected by JS -->
+            </div>
+        </div>
     </section>
 
-    <section id="progress" class="view">
-      <div class="section-head"><h2 data-i="progressTitle">Progress</h2><span class="pill" data-i="personalStats">PERSONAL STATS</span></div>
-      <div class="card">
-        <h3 data-i="totalWork">Total training volume</h3><p data-i="volumeDesc">Total reps recorded across all exercises.</p>
-        <div style="font-size:32px;font-weight:900;color:var(--green)" id="progressReps">0</div>
-        <div class="progressbar"><span id="progressBar"></span></div>
-      </div>
-      <div class="card" style="margin-top:12px">
-        <h3 data-i="focusBreakdown">Training focus</h3><p data-i="focusDesc">Sessions by training focus.</p>
-        <div id="focusStats" class="empty">No data yet.</div>
-      </div>
-      <div class="notice" style="margin-top:12px" data-i="privacy">Privacy first: REPX stores your workout log locally in this browser. Export a backup regularly.</div>
-      <div style="margin-top:12px"><button class="danger" id="clearBtn" data-i="clear">Delete all workout data</button></div>
+    <!-- RECOVERY PAGE -->
+    <section id="page-recovery" class="page">
+        <div class="section-card">
+            <div class="section-title" id="recovery-title">استشفاء العضلات</div>
+            <div class="recovery-grid">
+                <div class="muscle-item">
+                    <div class="muscle-header"><span id="rec-chest">الصدر</span><span id="pct-chest">100%</span></div>
+                    <div class="battery-container"><div id="bar-chest" class="battery-fill"></div></div>
+                </div>
+                <div class="muscle-item">
+                    <div class="muscle-header"><span id="rec-back">الظهر</span><span id="pct-back">100%</span></div>
+                    <div class="battery-container"><div id="bar-back" class="battery-fill"></div></div>
+                </div>
+                <div class="muscle-item">
+                    <div class="muscle-header"><span id="rec-legs">الأرجل</span><span id="pct-legs">100%</span></div>
+                    <div class="battery-container"><div id="bar-legs" class="battery-fill"></div></div>
+                </div>
+                <div class="muscle-item">
+                    <div class="muscle-header"><span id="rec-shoulders">الأكتاف</span><span id="pct-shoulders">100%</span></div>
+                    <div class="battery-container"><div id="bar-shoulders" class="battery-fill"></div></div>
+                </div>
+                <div class="muscle-item">
+                    <div class="muscle-header"><span id="rec-arms">الذراعين</span><span id="pct-arms">100%</span></div>
+                    <div class="battery-container"><div id="bar-arms" class="battery-fill"></div></div>
+                </div>
+            </div>
+        </div>
     </section>
-  </main>
-  <footer>REPX V1.0 • TRAIN SMART. TRACK PROGRESS. GET STRONGER.</footer>
-</div>
 
-<nav class="tabs"><div class="tabs-inner">
-  <button class="tab active" data-view="home"><b>⌂</b><span data-i="home">Home</span></button>
-  <button class="tab" data-view="log"><b>＋</b><span data-i="train">Train</span></button>
-  <button class="tab" data-view="history"><b>▤</b><span data-i="history">History</span></button>
-  <button class="tab" data-view="progress"><b>↗</b><span data-i="progress">Progress</span></button>
-</div></nav>
+    <!-- PROGRESS PAGE -->
+    <section id="page-progress" class="page">
+        <div class="section-card">
+            <div class="section-title" id="progress-title">تطور الأداء (Progressive Overload)</div>
+            <p id="progress-desc" style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1rem;">يتم احتساب تطورك بناءً على زيادة الأوزان والتكرارات التراكمية:</p>
+            
+            <div class="progress-box">
+                <div class="muscle-header"><span id="progress-label">مستوى الحمل الزائد</span><span id="progress-pct">0%</span></div>
+                <div class="progress-bar-bg"><div id="progress-bar" class="progress-bar-fill"></div></div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<nav>
+    <a class="nav-link active" onclick="switchPage('home')" id="nav-home">الرئيسية</a>
+    <a class="nav-link" onclick="switchPage('train')" id="nav-train">تمرين</a>
+    <a class="nav-link" onclick="switchPage('program')" id="nav-program">البرنامج</a>
+    <a class="nav-link" onclick="switchPage('recovery')" id="nav-recovery">الاستشفاء</a>
+    <a class="nav-link" onclick="switchPage('progress')" id="nav-progress">التطور</a>
+</nav>
 
 <script>
-const translations = {
- en:{tagline:"CALISTHENICS PERFORMANCE",eyebrow:"YOUR TRAINING, YOUR PROGRESS",heroTitle:"Build strength.<br>Own your progress.",heroText:"A simple training log for calisthenics, weighted work and muscle growth.",sessions:"SESSIONS",allTime:"ALL TIME",volume:"TOTAL REPS",logged:"LOGGED",streak:"THIS WEEK",sessionsUnit:"SESSIONS",quickStart:"Quick start",quickText:"Log a workout and keep your progress moving.",logWorkout:"＋ Log workout",yourJourney:"Your journey",journeyText:"Consistency beats perfection. One session at a time.",viewHistory:"View history",recent:"Recent activity",latest:"LATEST LOGS",noLogs:"No workouts yet. Start with your first session.",logTitle:"Log a workout",exercise:"EXERCISE",sets:"SETS",reps:"REPS (TOTAL)",weight:"ADDED WEIGHT (KG)",category:"FOCUS",date:"DATE",saveWorkout:"Save workout",saveHint:"Your entries are saved on this device.",historyTitle:"Workout history",export:"Export my data (JSON)",progressTitle:"Progress",personalStats:"PERSONAL STATS",totalWork:"Total training volume",volumeDesc:"Total reps recorded across all exercises.",focusBreakdown:"Training focus",focusDesc:"Sessions by training focus.",privacy:"Privacy first: REPX stores your workout log locally in this browser. Export a backup regularly.",clear:"Delete all workout data",home:"Home",train:"Train",history:"History",progress:"Progress",delete:"Delete",saved:"Workout saved successfully.",confirmDelete:"Delete this workout?",confirmClear:"Delete ALL workout data? This cannot be undone.",emptyFocus:"No data yet.",logs:"LOGS",setsShort:"sets",repsShort:"reps",kg:"kg"},
- ar:{tagline:"تتبع أداء الكاليستينيكس",eyebrow:"تدريبك، تقدمك",heroTitle:"ابنِ قوتك.<br>وتحكم في تقدمك.",heroText:"سجل بسيط لتمارين وزن الجسم والأوزان الإضافية وبناء العضلات.",sessions:"الحصص",allTime:"من البداية",volume:"مجموع التكرارات",logged:"مسجلة",streak:"هذا الأسبوع",sessionsUnit:"حصص",quickStart:"ابدأ بسرعة",quickText:"سجل تمرينك وواصل التقدم.",logWorkout:"＋ سجل تمرين",yourJourney:"رحلتك",journeyText:"الاستمرارية أهم من الكمال. حصة بعد حصة.",viewHistory:"شاهد السجل",recent:"النشاط الأخير",latest:"آخر التسجيلات",noLogs:"لا توجد تمارين بعد. ابدأ بأول حصة.",logTitle:"تسجيل تمرين",exercise:"التمرين",sets:"المجموعات",reps:"التكرارات (المجموع)",weight:"الوزن الإضافي (كغ)",category:"الهدف",date:"التاريخ",saveWorkout:"احفظ التمرين",saveHint:"يتم حفظ بياناتك على هذا الجهاز.",historyTitle:"سجل التمارين",export:"تصدير بياناتي (JSON)",progressTitle:"التقدم",personalStats:"إحصائياتك",totalWork:"مجموع حجم التدريب",volumeDesc:"مجموع التكرارات المسجلة في كل التمارين.",focusBreakdown:"تركيز التدريب",focusDesc:"الحصص حسب هدف التدريب.",privacy:"الخصوصية أولاً: يحفظ REPX سجلك محلياً في هذا المتصفح. صدّر نسخة احتياطية بانتظام.",clear:"حذف جميع بيانات التمارين",home:"الرئيسية",train:"تدريب",history:"السجل",progress:"التقدم",delete:"حذف",saved:"تم حفظ التمرين بنجاح.",confirmDelete:"هل تريد حذف هذا التمرين؟",confirmClear:"حذف جميع البيانات؟ لا يمكن التراجع.",emptyFocus:"لا توجد بيانات بعد.",logs:"تسجيلات",setsShort:"مجموعات",repsShort:"تكرار",kg:"كغ"}
-};
-let lang=localStorage.getItem("repx_lang")||"en";
-let workouts=JSON.parse(localStorage.getItem("repx_workouts")||"[]");
-const $=id=>document.getElementById(id);
-const t=k=>translations[lang][k]||k;
-function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>el.innerHTML=t(el.dataset.i));$("langBtn").textContent=lang==="en"?"عربي":"English";render()}
-$("langBtn").onclick=()=>{lang=lang==="en"?"ar":"en";localStorage.setItem("repx_lang",lang);applyLang()};
-function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.view===id));render();window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showView(b.dataset.view));
-window.showView=showView;
-function save(){localStorage.setItem("repx_workouts",JSON.stringify(workouts));render()}
-function dateNow(){return new Date().toISOString().slice(0,10)}
-$("date").value=dateNow();
-$("workoutForm").addEventListener("submit",e=>{e.preventDefault();workouts.unshift({id:Date.now(),exercise:$("exercise").value.trim(),sets:+$("sets").value,reps:+$("reps").value,weight:+$("weight").value||0,category:$("category").value,date:$("date").value});save();$("workoutForm").reset();$("sets").value=3;$("reps").value=30;$("weight").value=0;$("date").value=dateNow();alert(t("saved"));showView("history")});
-function itemHTML(w){return `<div class="workout"><div><strong>${escapeHTML(w.exercise)}</strong><small>${w.date} · ${w.sets} ${t("setsShort")} · ${w.reps} ${t("repsShort")} · ${w.weight} ${t("kg")}</small></div><div style="display:flex;align-items:center;gap:8px"><span class="pill">${escapeHTML(w.category)}</span><button class="danger" onclick="deleteWorkout(${w.id})">${t("delete")}</button></div></div>`}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-window.deleteWorkout=id=>{if(confirm(t("confirmDelete"))){workouts=workouts.filter(w=>w.id!==id);save()}};
-function render(){
- const total=workouts.reduce((a,w)=>a+w.reps,0), weekStart=new Date();weekStart.setDate(weekStart.getDate()-6);const week=workouts.filter(w=>new Date(w.date+"T00:00:00")>=weekStart).length;
- $("sessionCount").textContent=workouts.length;$("repCount").textContent=total;$("weekCount").textContent=week;$("progressReps").textContent=total;$("progressBar").style.width=Math.min(100,total/500*100)+"%";
- const recent=workouts.slice(0,3);$("recentList").innerHTML=recent.length?recent.map(itemHTML).join(""):`<div class="empty">${t("noLogs")}</div>`;
- $("historyList").innerHTML=workouts.length?workouts.map(itemHTML).join(""):`<div class="empty">${t("noLogs")}</div>`;$("historyTotal").textContent=workouts.length+" "+t("logs").toUpperCase();
- const counts={};workouts.forEach(w=>counts[w.category]=(counts[w.category]||0)+1);
- $("focusStats").innerHTML=Object.keys(counts).length?Object.entries(counts).map(([k,v])=>`<div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${escapeHTML(k)}</span><b style="color:var(--green)">${v}</b></div>`).join(""):t("emptyFocus");
-}
-$("exportBtn").onclick=()=>{const blob=new Blob([JSON.stringify({app:"REPX",version:"1.0",exportedAt:new Date().toISOString(),workouts},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="repx-backup.json";a.click();URL.revokeObjectURL(a.href)};
-$("clearBtn").onclick=()=>{if(confirm(t("confirmClear"))){workouts=[];save()}};
-let deferredPrompt;$("installBtn").addEventListener("click",async()=>{if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;$("installBtn").hidden=true}});
-window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;$("installBtn").hidden=false});
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-applyLang();
-</script>
-</body></html>
+    // --- STATE MANAGEMENT ---
+    let state = {
+        lang: 'ar',
+        focus: 'strength',
+        xp: parseInt(localStorage.getItem('repx_xp')) || 0,
+        level: 1,
+        recovery: JSON.parse(localStorage.getItem('repx_recovery')) || {
+            chest: 100, back: 100, legs: 100, shoulders: 100, arms: 100
+        },
+        maxVolume: parseInt(localStorage.getItem('repx_max_volume')) || 0, // Sets * Reps * Weight
+        currentVolume: parseInt(localStorage.getItem('repx_current_volume')) || 0,
+        schedule: JSON.parse(localStorage.getItem('repx_schedule')) || {
+            saturday: { do: true, name: 'السبت' },
+            sunday: { do: false, name: 'الأحد' },
+            monday: { do: true, name: 'الإثنين' },
+            tuesday: { do: true, name: 'الثلاثاء' },
+            wednesday: { do: false, name: 'الأربعاء' },
+            thursday: { do: true, name: 'الخميس' },
+            friday: { do: false, name: 'الجمعة' }
+        }
+    };
+
+    let deferredPrompt;
+
+    const daysTranslation = {
+        ar: { saturday: 'السبت', sunday: 'الأحد', monday: 'الإثنين', tuesday: 'الثلاثاء', wednesday: 'الأربعاء', thursday: 'الخميس', friday: 'الجمعة' },
+        en: { saturday: 'Saturday', sunday: 'Sunday', monday: 'Monday', tuesday: 'Tuesday', wednesday: 'Wednesday', thursday: 'Thursday', friday: 'Friday' }
+    };
+
+    // --- INIT ---
+    window.onload = () => {
+        updateUI();
+        initRecoveryOverTime();
+        renderSchedule();
+        updateRecoveryBars();
+        updateProgress();
+    };
+
+    // PWA Install Prompt
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('install-banner').style.display = 'flex';
+    });
+
+    function installApp() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    document.getElementById('install-banner').style.display = 'none';
+                }
+                deferredPrompt = null;
+            });
+        }
+    }
+
+    // Navigation
+    function switchPage(pageName) {
+        document.querySelectorAll('.page').forEach(page => page.classList.remove('active-page'));
+        document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+        
+        document.getElementById(`page-${pageName}`).classList.add('active-page');
+        event.currentTarget.classList.add('active');
+    }
+
+    function setFocus(type) {
+        state.focus = type;
+        if (type === 'strength') {
+            document.getElementById('btn-strength').classList.add('active');
+            document.getElementById('btn-hyper').classList.remove('active');
+        } else {
+            document.getElementById('btn-hyper').classList.add('active');
+            document.getElementById('btn-strength').classList.remove('active');
+        }
+    }
+
+    // --- CORE LOGIC & XP ---
+    function saveWorkout() {
+        const sets = parseInt(document.getElementById('sets-input').value);
+        const reps = parseInt(document.getElementById('reps-input').value);
+        const weight = parseInt(document.getElementById('weight-input').value);
+        const muscle = document.getElementById('muscle-select').value;
+        const name = document.getElementById('exercise-name').value.trim();
+
+        if (!name) {
+            alert('الرجاء إدخال
